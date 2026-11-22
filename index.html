@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio của Phong - Nguyễn Quốc Phong</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gsite: {
+                            bg: '#ffffff',
+                            surface: '#f8f9fa',
+                            border: '#dadce0',
+                            text: '#202124',
+                            muted: '#5f6368',
+                            accent: '#1a73e8',
+                            accentHover: '#1557b0',
+                            darkBtn: '#202124',
+                            darkBtnHover: '#3c4043'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f4f7fb;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 15%, rgba(79, 70, 229, 0.07) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+                linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            background-attachment: fixed;
+            color: #202124;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Lớp kính mờ công nghệ cho các thẻ nội dung */
+        .tech-card {
+            background-color: rgba(255, 255, 255, 0.86) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.14) !important;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 0 1px 1px rgba(255, 255, 255, 0.6) inset;
+        }
+        .tech-card:hover {
+            border-color: rgba(37, 99, 235, 0.28) !important;
+            box-shadow: 0 10px 28px -4px rgba(37, 99, 235, 0.08);
+        }
+        /* Hiệu ứng chuyển tab mượt mà */
+        .page-section {
+            display: none;
+            animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Phong cách gạch chân active tab chuẩn Google Sites */
+        .nav-link {
+            position: relative;
+            padding-bottom: 6px;
+            transition: color 0.2s ease;
+        }
+        .nav-link.active {
+            color: #1a73e8;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background-color: #1a73e8;
+            border-radius: 9999px;
+        }
+        /* Đường kẻ phân cách tinh tế chuẩn Google Sites */
+        .gsite-divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.22), rgba(79, 70, 229, 0.22), transparent);
+            margin: 3rem 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-[#202124] relative overflow-x-hidden">
+
+    <!-- ==================== LỚP NỀN CÔNG NGHỆ AI / DATA SCIENCE CỐ ĐỊNH ==================== -->
+    <div id="techBackgroundLayer" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <!-- Các luồng ánh sáng công nghệ ở các góc -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl"></div>
+        <div class="absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-sky-400/10 blur-3xl"></div>
+
+        <!-- Hoa văn ma trận điểm -->
+        <svg class="absolute inset-0 w-full h-full opacity-35" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="tech-dot-matrix" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
+                    <circle cx="1.5" cy="1.5" r="1.1" fill="#2563eb" fill-opacity="0.32"></circle>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#tech-dot-matrix)"></rect>
+        </svg>
+
+        <!-- Đường mạch PCB & Tọa độ kỹ thuật số -->
+        <svg class="absolute top-14 left-0 w-72 h-72 text-blue-600/15" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 40 H60 L85 65 H170" stroke="currentColor" stroke-width="1.2"></path>
+            <circle cx="173" cy="65" r="3" fill="currentColor"></circle>
+            <path d="M0 95 H40 L75 130 H140 L160 150 H220" stroke="currentColor" stroke-width="1.2"></path>
+            <circle cx="223" cy="150" r="3" fill="currentColor"></circle>
+            <path d="M25 0 V50 L50 75 V165" stroke="currentColor" stroke-width="1"></path>
+            <circle cx="50" cy="168" r="2.5" fill="currentColor"></circle>
+            <text x="14" y="28" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">AI::NODE_01 // LHU</text>
+        </svg>
+
+        <svg class="absolute bottom-10 right-0 w-80 h-80 text-indigo-600/15" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M320 260 H250 L220 230 H130" stroke="currentColor" stroke-width="1.2"></path>
+            <circle cx="127" cy="230" r="3" fill="currentColor"></circle>
+            <path d="M320 205 H275 L240 170 H165 L145 150 H85" stroke="currentColor" stroke-width="1.2"></path>
+            <circle cx="82" cy="150" r="3" fill="currentColor"></circle>
+            <path d="M285 320 V265 L260 240 V145" stroke="currentColor" stroke-width="1"></path>
+            <circle cx="260" cy="142" r="2.5" fill="currentColor"></circle>
+            <text x="175" y="295" fill="currentColor" font-family="monospace" font-size="9" opacity="0.7">DATA_STREAM // AI_DS</text>
+        </svg>
+
+        <!-- Canvas mạng nơ-ron AI chuyển động -->
+        <canvas id="neuralBgCanvas" class="absolute inset-0 w-full h-full opacity-65"></canvas>
+    </div>
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG (NAVBAR) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-blue-900/10 transition-shadow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo / Thương hiệu góc trái -->
+            <a href="#home" onclick="switchTab('home', event)" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-9 h-9 rounded-lg bg-[#202124] text-white flex items-center justify-center font-display font-bold text-lg shadow-sm group-hover:bg-[#1a73e8] transition-colors">
+                    P
+                </div>
+                <span class="font-display font-semibold text-base sm:text-lg tracking-tight text-[#202124]">
+                    Portfolio của Phong
+                </span>
+            </a>
+
+            <!-- Menu 3 trang chính bên phải -->
+            <nav class="flex items-center gap-5 sm:gap-8 text-sm sm:text-[15px] text-[#5f6368]">
+                <a href="#home" data-tab="home" onclick="switchTab('home', event)" class="nav-link hover:text-[#202124] active">
+                    Trang chủ
+                </a>
+                <a href="#about" data-tab="about" onclick="switchTab('about', event)" class="nav-link hover:text-[#202124]">
+                    Giới thiệu
+                </a>
+                <a href="#portfolio" data-tab="portfolio" onclick="switchTab('portfolio', event)" class="nav-link hover:text-[#202124]">
+                    Portfolio
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH (3 TRANG SPA) ==================== -->
+    <main class="flex-grow relative z-10">
+
+        <!-- ================================================================
+             TRANG 1: TRANG CHỦ (HOME)
+        ================================================================= -->
+        <section id="page-home" class="page-section active">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                
+                <!-- Hero 2 cột -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+                    <!-- Cột trái: Ảnh chân dung -->
+                    <div class="md:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-[340px] aspect-[4/4] rounded-2xl overflow-hidden shadow-lg shadow-blue-900/10 border border-blue-200/70 bg-white/80 group">
+                            <img id="img-hero-avatar" src="anhtrangchu.jpg" alt="Nguyễn Quốc Phong" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Tiêu đề lớn & Lời giới thiệu ngắn gọn -->
+                    <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-blue-200/80 text-[#1e40af] text-xs font-medium tracking-wide shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                            <span>Student • LHU</span>
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#202124] leading-tight">
+                            NGUYỄN QUỐC PHONG
+                        </h1>
+
+                        <div class="space-y-3 text-base sm:text-[17px] text-[#3c4043] leading-relaxed">
+                            <p>
+                                Sinh viên năm thứ 2 ngành <strong>Công nghệ Thông tin</strong> tại <strong>Trường Đại học Lạc Hồng (LHU)</strong>.
+                            </p>
+                            <p class="text-[#5f6368]">
+                                <i class="fa-solid fa-location-dot text-blue-500 mr-1.5"></i>Đến từ Long Khánh, Đồng Nai.
+                            </p>
+                        </div>
+
+                        <!-- Nút CTA xem nhanh -->
+                        <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <button onclick="switchTab('about')" class="px-6 py-2.5 rounded-lg bg-[#202124] hover:bg-[#1a73e8] text-white text-sm font-medium transition-all shadow-sm flex items-center gap-2">
+                                <span>Giới thiệu bản thân</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                            <button onclick="switchTab('portfolio')" class="px-6 py-2.5 rounded-lg bg-white/90 hover:bg-white text-[#202124] border border-blue-200/90 text-sm font-medium transition-all shadow-sm flex items-center gap-2">
+                                <i class="fa-regular fa-folder-open text-blue-600"></i>
+                                <span>Xem Portfolio</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="gsite-divider">
+
+                <!-- Hàng thẻ điều hướng nhanh -->
+                <div>
+                    <h2 class="text-center font-display text-sm font-semibold uppercase tracking-widest text-[#5f6368] mb-8">
+                        Khám phá hồ sơ của tôi
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <!-- Thẻ 1: Giới thiệu bản thân -->
+                        <div class="tech-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all">
+                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-gray-200 group">
+                                <img id="img-card-about" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/e8eaed/202124?text=Gioi+Thieu+Ban+Than'" alt="Giới thiệu bản thân" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-6 text-center space-y-4">
+                                <div>
+                                    <h3 class="font-display font-semibold text-lg text-[#202124]">Hồ sơ &amp; Nền tảng học vấn</h3>
+                                    <p class="text-sm text-[#5f6368] mt-1">Thông tin cá nhân, chứng chỉ quốc tế ASU, kỹ năng lập trình và sở thích.</p>
+                                </div>
+                                <button onclick="switchTab('about')" class="w-full sm:w-auto px-7 py-2.5 rounded-lg bg-[#202124] hover:bg-[#3c4043] text-white text-sm font-medium transition-colors">
+                                    Giới thiệu bản thân
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ 2: Portfolio dự án -->
+                        <div class="tech-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all">
+                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-gray-200 group">
+                                <img id="img-card-portfolio" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/e8eaed/202124?text=Portfolio+Du+An'" alt="Portfolio dự án" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-6 text-center space-y-4">
+                                <div>
+                                    <h3 class="font-display font-semibold text-lg text-[#202124]">Dự án &amp; Sản phẩm tiêu biểu</h3>
+                                    <p class="text-sm text-[#5f6368] mt-1">Ứng dụng Web SPA, giải thuật Python BFS, quản lý dữ liệu và mô phỏng mạch Arduino.</p>
+                                </div>
+                                <button onclick="switchTab('portfolio')" class="w-full sm:w-auto px-7 py-2.5 rounded-lg bg-[#202124] hover:bg-[#3c4043] text-white text-sm font-medium transition-colors">
+                                    Portfolio dự án
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TRANG 2: GIỚI THIỆU (ABOUT)
+        ================================================================= -->
+        <section id="page-about" class="page-section">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                
+                <!-- Tiêu đề trang -->
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#202124] uppercase">
+                        Giới thiệu bản thân
+                    </h1>
+                    <p class="text-sm sm:text-base text-[#5f6368] mt-2">
+                        Tổng quan thông tin cá nhân, định hướng chuyên ngành Trí tuệ Nhân tạo &amp; Khoa học Dữ liệu cùng các kỹ năng tích lũy.
+                    </p>
+                </div>
+
+                <!-- SECTION 1: THÔNG TIN CÁ NHÂN -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-5">
+                        <div class="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm aspect-[4/3] bg-gray-100">
+                            <img id="img-about-profile" src="anhgioithieu.jpg" alt="Nguyễn Quốc Phong - Thông tin cá nhân" class="w-full h-full object-cover object-center">
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-7 space-y-4">
+                        <h2 class="font-display text-xl font-bold text-[#202124] border-l-4 border-blue-600 pl-3">
+                            1. THÔNG TIN CÁ NHÂN
+                        </h2>
+                        <div class="tech-card rounded-xl p-5 sm:p-6 space-y-3.5 text-sm sm:text-[15px]">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                                <span class="font-semibold text-[#5f6368]">Họ và tên:</span>
+                                <span class="sm:col-span-2 font-medium text-[#202124]">Nguyễn Quốc Phong</span>
+                            </div>
+                            <div class="border-t border-gray-200/70 pt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                                <span class="font-semibold text-[#5f6368]">Chuyên ngành:</span>
+                                <span class="sm:col-span-2 text-[#202124]">Công nghệ Thông tin</span>
+                            </div>
+                            <div class="border-t border-gray-200/70 pt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                                <span class="font-semibold text-[#5f6368]">Quê quán / Nơi ở:</span>
+                                <span class="sm:col-span-2 text-[#202124]">Long Khánh, Đồng Nai</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="gsite-divider">
+
+                <!-- SECTION 2: HỌC VẤN & CHỨNG CHỈ -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7 space-y-4 order-2 md:order-1">
+                        <h2 class="font-display text-xl font-bold text-[#202124] border-l-4 border-blue-600 pl-3">
+                            2. HỌC VẤN &amp; CHỨNG CHỈ
+                        </h2>
+                        <div class="tech-card rounded-xl p-5 sm:p-6">
+                            <ul class="space-y-3.5 text-sm sm:text-[15px] text-[#3c4043] leading-relaxed list-disc pl-5">
+                                <li>
+                                    Đang theo học ngành <strong>Công nghệ Thông tin</strong> tại <strong>Trường Đại học Lạc Hồng (LHU)</strong>.
+                                </li>
+                                <li>
+                                    Hoàn thành chứng chỉ <strong>Đổi mới sáng tạo (Innovation Certificate)</strong> từ khóa học <em>Empowering Change Master Class</em> của <strong>Đại học Bang Arizona (Arizona State University - ASU)</strong>.
+                                </li>
+                                <li>
+                                    <strong>Nền tảng kiến thức vững chắc:</strong> Cấu trúc dữ liệu &amp; Giải thuật (Python), Cơ sở dữ liệu (SQL Server), Thiết kế &amp; Phát triển Web, Mạng máy tính (Cisco), Kiến trúc máy tính &amp; Vi điều khiển (Arduino), Toán cao cấp &amp; Xác suất thống kê.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5 order-1 md:order-2">
+                        <div class="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm aspect-[4/3] bg-gray-100">
+                            <img id="img-about-edu" src="anhdihoc.jpg" alt="Chứng chỉ ASU và Học vấn LHU" class="w-full h-full object-cover object-center">
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="gsite-divider">
+
+                <!-- SECTION 3: KỸ NĂNG CHUYÊN MÔN & CÔNG CỤ -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-5">
+                        <div class="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm aspect-[4/3] bg-gray-100">
+                            <img id="img-about-skills" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/f1f3f4/202124?text=Ky+Nang+Chuyen+Mon'" alt="Kỹ năng chuyên môn và công cụ" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-7 space-y-4">
+                        <h2 class="font-display text-xl font-bold text-[#202124] border-l-4 border-blue-600 pl-3">
+                            3. KỸ NĂNG CHUYÊN MÔN &amp; CÔNG CỤ
+                        </h2>
+                        <div class="space-y-4 text-sm sm:text-[15px] text-[#3c4043]">
+                            <div class="tech-card p-4 rounded-xl">
+                                <h3 class="font-semibold text-[#202124] mb-1">
+                                    <i class="fa-solid fa-code text-blue-600 mr-1.5"></i> Ngôn ngữ lập trình &amp; Web
+                                </h3>
+                                <p class="text-[#5f6368]">
+                                    Python, SQL, HTML5, CSS3 (Flexbox/Grid), JavaScript (ES6+, DOM, LocalStorage, Chart.js), C# (Unity cơ bản).
+                                </p>
+                            </div>
+
+                            <div class="tech-card p-4 rounded-xl">
+                                <h3 class="font-semibold text-[#202124] mb-1">
+                                    <i class="fa-solid fa-screwdriver-wrench text-emerald-600 mr-1.5"></i> Công cụ &amp; Môi trường
+                                </h3>
+                                <p class="text-[#5f6368]">
+                                    Visual Studio Code, SQL Server Management Studio, Cisco Packet Tracer, Wokwi Simulator, Git.
+                                </p>
+                            </div>
+
+                            <div class="tech-card p-4 rounded-xl">
+                                <h3 class="font-semibold text-[#202124] mb-1">
+                                    <i class="fa-solid fa-users-gear text-amber-600 mr-1.5"></i> Kỹ năng mềm &amp; Khác
+                                </h3>
+                                <p class="text-[#5f6368]">
+                                    Tư duy logic &amp; giải quyết vấn đề, quản lý nhóm dự án học thuật, cài đặt &amp; tối ưu phần cứng/phần mềm máy tính, bảo dưỡng cơ khí cơ bản.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="gsite-divider">
+
+                <!-- SECTION 4: SỞ THÍCH CÁ NHÂN -->
+                <div>
+                    <h2 class="font-display text-xl font-bold text-[#202124] border-l-4 border-blue-600 pl-3 mb-6">
+                        4. SỞ THÍCH CÁ NHÂN
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Sở thích 1 -->
+                        <div class="tech-card rounded-xl overflow-hidden flex flex-col">
+                            <div class="relative aspect-[4/3] bg-gray-200">
+                                <img id="img-hobby-1" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x450/e8eaed/202124?text=AI+%26+Coding'" alt="Lập trình & Nghiên cứu AI" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3.5 text-center">
+                                <p class="font-medium text-sm text-[#202124]">Lập trình &amp; Nghiên cứu AI</p>
+                            </div>
+                        </div>
+
+                        <!-- Sở thích 2 -->
+                        <div class="tech-card rounded-xl overflow-hidden flex flex-col">
+                            <div class="relative aspect-[4/3] bg-gray-200">
+                                <img id="img-hobby-2" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x450/e8eaed/202124?text=Car+Audio'" alt="Chăm sóc & Độ âm thanh xe" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3.5 text-center">
+                                <p class="font-medium text-sm text-[#202124]">Xe</p>
+                            </div>
+                        </div>
+
+                        <!-- Sở thích 3 -->
+                        <div class="tech-card rounded-xl overflow-hidden flex flex-col">
+                            <div class="relative aspect-[4/3] bg-gray-200">
+                                <img id="img-hobby-3" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x450/e8eaed/202124?text=Nhiep+Anh'" alt="Nhiếp ảnh & Khám phá cung đường" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3.5 text-center">
+                                <p class="font-medium text-sm text-[#202124]">Nhiếp ảnh &amp; Khám phá cung đường</p>
+                            </div>
+                        </div>
+
+                        <!-- Sở thích 4 -->
+                        <div class="tech-card rounded-xl overflow-hidden flex flex-col">
+                            <div class="relative aspect-[4/3] bg-gray-200">
+                                <img id="img-hobby-4" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x450/e8eaed/202124?text=Game+%26+Music'" alt="Chơi game & Nghe nhạc Ballad" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3.5 text-center">
+                                <p class="font-medium text-sm text-[#202124]">Chơi game &amp; Nghe nhạc Ballad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh nút chuyển trang nhanh cuối trang About -->
+                <div class="mt-14 pt-8 border-t border-gray-200 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="switchTab('home')" class="px-6 py-2.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-sm font-medium text-[#202124] transition-colors">
+                        Trang chủ
+                    </button>
+                    <button onclick="switchTab('about')" class="px-6 py-2.5 rounded-lg bg-[#202124] text-white text-sm font-medium shadow-sm">
+                        Giới thiệu
+                    </button>
+                    <button onclick="switchTab('portfolio')" class="px-6 py-2.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-sm font-medium text-[#202124] transition-colors">
+                        Portfolio
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TRANG 3: PORTFOLIO (CÁC DỰ ÁN & SẢN PHẨM NỔI BẬT)
+        ================================================================= -->
+        <section id="page-portfolio" class="page-section">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                
+                <!-- Tiêu đề lớn ở đầu trang -->
+                <div class="text-center max-w-3xl mx-auto mb-8">
+                    <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#202124] uppercase">
+                        CÁC DỰ ÁN &amp; SẢN PHẨM NỔI BẬT
+                    </h1>
+                    <p class="text-sm sm:text-base text-[#5f6368] mt-3">
+                        Tổng hợp các đồ án môn học, ứng dụng web và hệ thống mô phỏng thuật toán được thực hiện trong quá trình học tập tại Đại học Lạc Hồng.
+                    </p>
+                </div>
+
+                <!-- Bộ lọc danh mục dự án -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+                    <button onclick="filterProjects('all', this)" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#202124] text-white transition-all">
+                        Tất cả (4)
+                    </button>
+                    <button onclick="filterProjects('web', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#f1f3f4] text-[#3c4043] hover:bg-gray-200 transition-all">
+                        Web &amp; Phần mềm
+                    </button>
+                    <button onclick="filterProjects('algo', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#f1f3f4] text-[#3c4043] hover:bg-gray-200 transition-all">
+                        Giải thuật &amp; Dữ liệu
+                    </button>
+                    <button onclick="filterProjects('hardware', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#f1f3f4] text-[#3c4043] hover:bg-gray-200 transition-all">
+                        Phần cứng &amp; Mô phỏng
+                    </button>
+                </div>
+
+                <!-- Danh sách dự án chi tiết -->
+                <div class="space-y-14">
+
+                    <!-- DỰ ÁN 1 -->
+                    <article data-category="web" class="project-item tech-card rounded-2xl p-6 sm:p-8 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-blue-900/10">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-semibold mb-2">
+                                    Web &amp; Phần mềm
+                                </span>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-[#202124]">
+                                    1. Ứng dụng Web Trắc nghiệm Thích ứng (Adaptive Quiz System)
+                                </h2>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 space-y-3 text-sm sm:text-[15px] text-[#3c4043] leading-relaxed">
+                            <p>
+                                <strong class="text-[#202124]">Vai trò &amp; Công nghệ:</strong> Phát triển Fullstack Frontend (HTML5, CSS3, JavaScript ES6+, LocalStorage, Chart.js).
+                            </p>
+                            <p>
+                                <strong class="text-[#202124]">Mô tả chi tiết:</strong> Xây dựng nền tảng luyện tập trắc nghiệm trực tuyến theo kiến trúc Single Page Application (SPA) mượt mà. Hệ thống tự động điều chỉnh độ khó câu hỏi dựa trên tỷ lệ trả lời đúng của người học, lưu trữ tiến trình bằng LocalStorage và trực quan hóa năng lực từng chuyên đề thông qua biểu đồ radar/cột tương tác từ Chart.js.
+                            </p>
+                        </div>
+
+                        <!-- Lưới 3 thẻ ảnh minh họa -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/10] bg-gray-200">
+                                    <img id="img-p1-1" src="anhduan.png" alt="Giao diện làm bài SPA" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Giao diện làm bài SPA trực quan, responsive
+                                </figcaption>
+                            </figure>
+
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/10] bg-gray-200">
+                                    <img id="img-p1-2" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Biểu đồ Chart.js" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Phân tích kết quả &amp; biểu đồ trực quan Chart.js
+                                </figcaption>
+                            </figure>
+
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/10] bg-gray-200">
+                                    <img id="img-p1-3" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Thuật toán thích ứng" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Cơ chế điều chỉnh độ khó câu hỏi &amp; lưu LocalStorage
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </article>
+
+                    <!-- DỰ ÁN 2 -->
+                    <article data-category="algo" class="project-item tech-card rounded-2xl p-6 sm:p-8 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-blue-900/10">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold mb-2">
+                                    Giải thuật &amp; Dữ liệu
+                                </span>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-[#202124]">
+                                    2. Hệ thống Mô phỏng Lịch trình Xe buýt Biên Hòa (Đề tài 17 - DSA)
+                                </h2>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 space-y-3 text-sm sm:text-[15px] text-[#3c4043] leading-relaxed">
+                            <p>
+                                <strong class="text-[#202124]">Vai trò &amp; Công nghệ:</strong> Lập trình viên chính (Python thuần — Không dùng thư viện đồ thị có sẵn).
+                            </p>
+                            <p>
+                                <strong class="text-[#202124]">Mô tả chi tiết:</strong> Đồ án môn Cấu trúc dữ liệu &amp; Giải thuật. Tự cài đặt từ đầu các cấu trúc dữ liệu <code>LinkedList</code>, <code>Queue</code> và <code>Graph</code> để mô hình hóa mạng lưới giao thông công cộng gồm 5 tuyến xe buýt và 20 trạm dừng trọng điểm tại TP. Biên Hòa. Áp dụng thuật toán tìm kiếm theo chiều rộng (BFS) để tìm lộ trình ít lần chuyển tuyến nhất.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/10] bg-gray-200">
+                                    <img id="img-p2-1" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Cấu trúc dữ liệu Python" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Cài đặt cấu trúc LinkedList, Queue &amp; Graph bằng Python
+                                </figcaption>
+                            </figure>
+
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/10] bg-gray-200">
+                                    <img id="img-p2-2" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80" alt="Mạng lưới 5 tuyến buýt" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Mô hình hóa 5 tuyến xe buýt &amp; 20 trạm dừng Biên Hòa
+                                </figcaption>
+                            </figure>
+
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/10] bg-gray-200">
+                                    <img id="img-p2-3" src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80" alt="Thuật toán BFS" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Thuật toán BFS tối ưu hóa số lần chuyển tuyến
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </article>
+
+                    <!-- DỰ ÁN 3 -->
+                    <article data-category="web algo" class="project-item tech-card rounded-2xl p-6 sm:p-8 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-blue-900/10">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded bg-purple-50 text-purple-700 text-xs font-semibold mb-2">
+                                    Phần mềm &amp; Dữ liệu
+                                </span>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-[#202124]">
+                                    3. Phần mềm Quản lý Hồ sơ Nhân sự (Employee Record Management System)
+                                </h2>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 space-y-3 text-sm sm:text-[15px] text-[#3c4043] leading-relaxed">
+                            <p>
+                                <strong class="text-[#202124]">Vai trò &amp; Công nghệ:</strong> Thành viên phát triển Backend &amp; Lưu trữ dữ liệu (Python DataClasses, CSV Module).
+                            </p>
+                            <p>
+                                <strong class="text-[#202124]">Mô tả chi tiết:</strong> Thiết kế hệ thống quản lý thông tin nhân sự cho phép thêm, sửa, xóa, tra cứu nhanh theo mã nhân viên hoặc phòng ban (CRUD). Chuẩn hóa định dạng lưu trữ tệp CSV an toàn, kiểm tra tính hợp lệ dữ liệu đầu vào và xuất báo cáo thống kê nhân sự tự động.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/9] bg-gray-200">
+                                    <img id="img-p3-1" src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=700&q=80" alt="Backend Python DataClasses" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Tổ chức mô hình dữ liệu chuẩn với Python DataClasses
+                                </figcaption>
+                            </figure>
+
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/9] bg-gray-200">
+                                    <img id="img-p3-2" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Xuất báo cáo CSV" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Xử lý CRUD, tìm kiếm đa tiêu chí &amp; xuất báo cáo CSV
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </article>
+
+                    <!-- DỰ ÁN 4 -->
+                    <article data-category="hardware" class="project-item tech-card rounded-2xl p-6 sm:p-8 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-blue-900/10">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded bg-amber-50 text-amber-700 text-xs font-semibold mb-2">
+                                    Phần cứng &amp; Mô phỏng
+                                </span>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-[#202124]">
+                                    4. Mạch Đếm Số LED 7 Đoạn 2 Chữ Số (00–99) trên Arduino Uno
+                                </h2>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 space-y-3 text-sm sm:text-[15px] text-[#3c4043] leading-relaxed">
+                            <p>
+                                <strong class="text-[#202124]">Vai trò &amp; Công nghệ:</strong> Thiết kế mạch &amp; Lập trình nhúng (C++, Wokwi Simulator, Arduino Uno).
+                            </p>
+                            <p>
+                                <strong class="text-[#202124]">Mô tả chi tiết:</strong> Đồ án thực hành môn Tín hiệu số &amp; Kiến trúc máy tính. Thiết kế sơ đồ nối dây và lập trình vi điều khiển Arduino Uno điều khiển hiển thị bộ đếm từ 00 đến 99 trên 2 LED 7 đoạn thông qua kỹ thuật quét LED ghép kênh (multiplexing) giúp tiết kiệm chân I/O và đảm bảo độ sáng ổn định.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/9] bg-gray-200">
+                                    <img id="img-p4-1" src="https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=700&q=80" alt="Mạch Arduino Uno" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Sơ đồ đấu nối phần cứng Arduino Uno &amp; LED 7 đoạn trên Wokwi
+                                </figcaption>
+                            </figure>
+
+                            <figure class="bg-white/75 rounded-xl border border-blue-100 overflow-hidden">
+                                <div class="relative aspect-[16/9] bg-gray-200">
+                                    <img id="img-p4-2" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Lập trình C++ Multiplexing" class="w-full h-full object-cover">
+                                </div>
+                                <figcaption class="p-2.5 text-xs text-center text-[#5f6368] font-medium">
+                                    Lập trình C++ điều khiển quét LED ghép kênh (Multiplexing)
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Thanh nút chuyển trang nhanh cuối trang Portfolio -->
+                <div class="mt-14 pt-8 border-t border-gray-200 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="switchTab('home')" class="px-6 py-2.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-sm font-medium text-[#202124] transition-colors">
+                        Trang chủ
+                    </button>
+                    <button onclick="switchTab('about')" class="px-6 py-2.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-sm font-medium text-[#202124] transition-colors">
+                        Giới thiệu
+                    </button>
+                    <button onclick="switchTab('portfolio')" class="px-6 py-2.5 rounded-lg bg-[#202124] text-white text-sm font-medium shadow-sm">
+                        Portfolio
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER CHUNG CHO CẢ 3 TRANG ==================== -->
+    <footer class="relative z-10 bg-white/80 backdrop-blur-md border-t border-blue-900/10 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                
+                <!-- Ảnh trang trí trái -->
+                <div class="hidden md:block md:col-span-3">
+                    <div class="relative rounded-xl overflow-hidden border border-gray-200 aspect-[16/10] bg-gray-200">
+                        <img id="img-footer-left" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=80" alt="Góc công nghệ" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Khối thông tin liên hệ ở giữa -->
+                <div class="md:col-span-6 text-center space-y-2.5">
+                    <h3 class="font-display font-bold text-base sm:text-lg text-[#202124]">
+                        Liên hệ với tôi:
+                    </h3>
+                    <div class="text-sm text-[#3c4043] space-y-1.5">
+                        <p>
+                            <i class="fa-regular fa-envelope text-gray-500 mr-1.5"></i>
+                            <span class="font-medium">Email:</span> 
+                            <a href="mailto:nguyenphong20072001@gmail.com" class="hover:text-blue-600 transition-colors">nguyenphong20072001@gmail.com</a>
+                        </p>
+                        <p>
+                            <i class="fa-solid fa-phone text-gray-500 mr-1.5"></i>
+                            <span class="font-medium">SĐT / Zalo:</span> 
+                            <span>0943045282</span>
+                        </p>
+                        <p>
+                            <i class="fa-brands fa-github text-gray-500 mr-1.5"></i>
+                            <span class="font-medium">GitHub:</span> 
+                            <a href="https://github.com/Qphongcntt2007" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://github.com/Qphongcntt2007</a>
+                        </p>
+                    </div>
+                    <p class="text-xs text-[#5f6368] pt-3">
+                        © 2026 Nguyễn Quốc Phong • Đại học Lạc Hồng (LHU)
+                    </p>
+                </div>
+
+                <!-- Ảnh trang trí phải -->
+                <div class="hidden md:block md:col-span-3">
+                    <div class="relative rounded-xl overflow-hidden border border-gray-200 aspect-[16/10] bg-gray-200">
+                        <img id="img-footer-right" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=500&q=80" alt="Không gian làm việc" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT XỬ LÝ TƯƠNG TÁC NGƯỜI XEM ==================== -->
+    <script>
+        // 1. Chuyển đổi mượt mà giữa 3 trang SPA: Home, About, Portfolio
+        function switchTab(tabName, event) {
+            if (event) event.preventDefault();
+
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            const targetSection = document.getElementById('page-' + tabName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-tab') === tabName) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            if (history.pushState) {
+                history.pushState(null, null, '#' + tabName);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Khôi phục tab dựa trên hash URL khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (['home', 'about', 'portfolio'].includes(hash)) {
+                switchTab(hash);
+            }
+        });
+
+        // 2. Bộ lọc danh mục dự án trên trang Portfolio
+        function filterProjects(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-[#202124]', 'text-white');
+                btn.classList.add('bg-[#f1f3f4]', 'text-[#3c4043]');
+            });
+            btnElement.classList.remove('bg-[#f1f3f4]', 'text-[#3c4043]');
+            btnElement.classList.add('bg-[#202124]', 'text-white');
+
+            document.querySelectorAll('.project-item').forEach(item => {
+                const itemCats = item.getAttribute('data-category').split(' ');
+                if (category === 'all' || itemCats.includes(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Hiệu ứng Canvas Mạng Nơ-ron AI (Neural Network Nodes) nền động
+        (function initNeuralBackground() {
+            const canvas = document.getElementById('neuralBgCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, particles;
+            let mouse = { x: null, y: null };
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = Math.min(Math.floor((width * height) / 26000), 48);
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        radius: Math.random() * 1.6 + 1.1,
+                        isAccent: i % 4 === 0
+                    });
+                }
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            window.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.isAccent ? 'rgba(79, 70, 229, 0.38)' : 'rgba(37, 99, 235, 0.32)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 145) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            const alpha = (1 - dist / 145) * 0.16;
+                            ctx.strokeStyle = `rgba(37, 99, 235, ${alpha})`;
+                            ctx.lineWidth = 0.9;
+                            ctx.stroke();
+                        }
+                    }
+
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const mdx = p.x - mouse.x;
+                        const mdy = p.y - mouse.y;
+                        const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+                        if (mDist < 170) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            const mAlpha = (1 - mDist / 170) * 0.22;
+                            ctx.strokeStyle = `rgba(14, 165, 233, ${mAlpha})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('load', () => {
+                resizeCanvas();
+                animate();
+            });
+            if (document.readyState === 'complete') {
+                resizeCanvas();
+                animate();
+            }
+        })();
+    </script>
+
+</body>
+</html>
